@@ -77,6 +77,8 @@ The design’s implementation annotations (for example, “messages reveal on sc
 
 Jordan uses [Man icon #11107584](https://www.flaticon.com/free-icon/man_11107584), selected by the user and downloaded as a 512 × 512 PNG under the free Flaticon license with attribution. Required attribution is included in the site footer: [Young-man icons created by Magnific - Flaticon](https://www.flaticon.com/free-icons/young-man).
 
+Human and AI buttons use the user's selected [Woman icon #11107554](https://www.flaticon.com/free-icon/woman_11107554) and [Robot mask icon #1079285](https://www.flaticon.com/free-icon/robot-mask_1079285), by Magnific on Flaticon. The original 512 × 512 PNG illustrations are served locally as `src/assets/maya.png` and `src/assets/robot.png`, with credit links in the footer.
+
 Message colors consistently identify the speaker throughout every chapter: neutral for Jordan, purple for AI, and sage green for Maya. Section mood styling does not change that mapping.
 
 Story choices and replay buttons use green for Maya/human outreach and purple for the AI companion, including their hover and selected states.

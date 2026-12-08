@@ -390,7 +390,7 @@ export default function App() {
       <footer className="site-footer">
         <a className="footer-back" href="#opening-question">Back to the beginning <span aria-hidden="true">↑</span></a>
         <button type="button" className="motion-toggle" aria-pressed={motionPaused} onClick={() => setMotionPaused((paused) => !paused)}>{motionPaused ? 'Enable scroll effects' : 'Pause scroll effects'}</button>
-        <p className="icon-credit"><a href="https://www.flaticon.com/free-icons/young-man" title="young-man icons" target="_blank" rel="noreferrer">Young-man icons created by Magnific - Flaticon</a></p>
+        <p className="icon-credit"><a href="https://www.flaticon.com/free-icons/young-man" title="young-man icons" target="_blank" rel="noreferrer">Young-man icons created by Magnific - Flaticon</a><br /><a href="https://www.flaticon.com/free-icon/woman_11107554" target="_blank" rel="noreferrer">Woman icon by Magnific - Flaticon</a> · <a href="https://www.flaticon.com/free-icon/robot-mask_1079285" target="_blank" rel="noreferrer">Robot mask icon by Magnific - Flaticon</a></p>
       </footer>
     </div>
   );

@@ -6,7 +6,7 @@ import './storyMoments.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CALENDAR_TIMING = { turn: 2.5, between: 1, lead: 1, hold: 3 };
+const CALENDAR_TIMING = { lift: 4, release: 1, between: 1.25, lead: 1, hold: 3 };
 
 function useMomentMotion(root, paused, kind, replay) {
   useLayoutEffect(() => {
@@ -48,7 +48,8 @@ function useMomentMotion(root, paused, kind, replay) {
             .fromTo('.room-jordan', { y: 10 }, { y: 0, duration: 1 }, 0);
         } else if (kind === 'weeks') {
           const pages = root.current.querySelectorAll('.calendar-flip__page');
-          const { turn, between, lead, hold } = CALENDAR_TIMING;
+          const { lift, release, between, lead, hold } = CALENDAR_TIMING;
+          const turn = lift + release;
           const finish = lead + (pages.length - 1) * (turn + between) + turn;
           timeline.repeat(-1).repeatDelay(hold);
           if (replay) replay.current = () => timeline.restart();
@@ -57,8 +58,11 @@ function useMomentMotion(root, paused, kind, replay) {
             .fromTo('.calendar-flip__progress span', { scaleX: 0 }, { scaleX: 1, duration: finish, ease: 'sine.inOut' }, 0);
           pages.forEach((page, index) => {
             const start = lead + index * (turn + between);
-            timeline.to(page, { rotationX: 150, y: -10, duration: turn, ease: 'sine.inOut' }, start)
-              .to(page, { opacity: 0, duration: turn * 0.24, ease: 'sine.inOut' }, start + turn * 0.52)
+            // Keep the face visible through a slow lift. A single 150° tween
+            // hid its backface halfway through, making the tear feel rushed.
+            timeline.to(page, { rotationX: 82, y: -2, duration: lift, ease: 'sine.inOut' }, start)
+              .to(page, { rotationX: 150, y: -10, duration: release, ease: 'sine.in' }, start + lift)
+              .to(page, { opacity: 0, duration: release * 0.8, ease: 'sine.inOut' }, start + lift + release * 0.2)
               .set(page, { visibility: 'hidden' }, start + turn);
           });
           timeline.fromTo('.calendar-flip__stack', { scale: 1 }, { scale: 1.012, duration: 0.3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, finish + 0.05);

@@ -41,12 +41,12 @@ function ReferenceList({ references }) {
   </li>)}</ol>;
 }
 
-function ChoiceGroup({ label, options, value, onChange }) {
+function ChoiceGroup({ label, options, value, onChange, showPortraits = true }) {
   return (
     <div className="choices" role="group" aria-label={label}>
       {options.map((option) => {
         const channel = ['Talk to someone', 'Reach out to a friend', 'Support human connection'].includes(option) ? 'maya' : 'ai';
-        return <button type="button" key={option} data-channel={channel} aria-pressed={value === option} onClick={() => onChange(option)}>{option}<ButtonPortrait channel={channel} selected={value === option} /></button>;
+        return <button type="button" key={option} data-channel={channel} aria-pressed={value === option} onClick={() => onChange(option)}>{option}{showPortraits ? <ButtonPortrait channel={channel} selected={value === option} /> : value === option && <span aria-hidden="true">✓</span>}</button>;
       })}
     </div>
   );
@@ -363,7 +363,7 @@ export default function App() {
           <div id="ending-reflection" className="reflection">
             <hr className="reflection__divider" />
             <h2 id="final-question" data-reveal="">What role should AI play in our relationships?</h2>
-            <ChoiceGroup label="Your reflection on AI and relationships" options={['Support human connection', 'Replace human connection']} value={reflection} onChange={setReflection} />
+            <ChoiceGroup label="Your reflection on AI and relationships" options={['Support human connection', 'Replace human connection']} value={reflection} onChange={setReflection} showPortraits={false} />
             <p className="choice-note" aria-live="polite">{reflection ? `Your reflection: “${reflection}.” There is no right or wrong ending.` : 'Reflection only · No right/wrong ending'}</p>
             <div className="alternate-opening" aria-labelledby="alternate-opening-title" data-reveal="">
               <p className="alternate-opening__eyebrow">One evening. Another possibility.</p>

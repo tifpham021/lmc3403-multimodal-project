@@ -6,6 +6,8 @@ import './storyMoments.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const CALENDAR_TIMING = { turn: 2.5, between: 1, lead: 1, hold: 3 };
+
 function useMomentMotion(root, paused, kind, replay) {
   useLayoutEffect(() => {
     if (paused) return;
@@ -46,18 +48,20 @@ function useMomentMotion(root, paused, kind, replay) {
             .fromTo('.room-jordan', { y: 10 }, { y: 0, duration: 1 }, 0);
         } else if (kind === 'weeks') {
           const pages = root.current.querySelectorAll('.calendar-flip__page');
-          timeline.repeat(-1).repeatDelay(3);
+          const { turn, between, lead, hold } = CALENDAR_TIMING;
+          const finish = lead + (pages.length - 1) * (turn + between) + turn;
+          timeline.repeat(-1).repeatDelay(hold);
           if (replay) replay.current = () => timeline.restart();
           timeline
             .set(pages, { visibility: 'visible', opacity: 1, rotationX: 0, y: 0, transformPerspective: 1200, transformOrigin: '50% 0%' }, 0)
-            .fromTo('.calendar-flip__progress span', { scaleX: 0 }, { scaleX: 1, duration: 10.5, ease: 'sine.inOut' }, 0);
+            .fromTo('.calendar-flip__progress span', { scaleX: 0 }, { scaleX: 1, duration: finish, ease: 'sine.inOut' }, 0);
           pages.forEach((page, index) => {
-            const start = 1 + index * 3.5;
-            timeline.to(page, { rotationX: 150, y: -10, duration: 2.5, ease: 'sine.inOut' }, start)
-              .to(page, { opacity: 0, duration: 0.6, ease: 'sine.inOut' }, start + 1.3)
-              .set(page, { visibility: 'hidden' }, start + 2.5);
+            const start = lead + index * (turn + between);
+            timeline.to(page, { rotationX: 150, y: -10, duration: turn, ease: 'sine.inOut' }, start)
+              .to(page, { opacity: 0, duration: turn * 0.24, ease: 'sine.inOut' }, start + turn * 0.52)
+              .set(page, { visibility: 'hidden' }, start + turn);
           });
-          timeline.fromTo('.calendar-flip__stack', { scale: 1 }, { scale: 1.012, duration: 0.3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 10.55);
+          timeline.fromTo('.calendar-flip__stack', { scale: 1 }, { scale: 1.012, duration: 0.3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, finish + 0.05);
         }
         if (kind === 'reply' || kind === 'wait') {
           const arrival = kind === 'wait' ? 3.25 : 1.05;
@@ -74,7 +78,7 @@ function useMomentMotion(root, paused, kind, replay) {
       });
     }, root);
     return () => { if (replay) replay.current = null; media.revert(); context.revert(); };
-  }, [root, paused, kind, replay]);
+  }, [root, paused, kind, replay, CALENDAR_TIMING]);
 }
 
 function ConversationTranscript({ human }) {

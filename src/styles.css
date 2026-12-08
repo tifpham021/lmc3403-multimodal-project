@@ -232,6 +232,7 @@ h1 { font-size: clamp(42px, 4.24vw, 64px); line-height: 1.35; font-weight: 500; 
 .ending__thread .message + .message { margin-top: 28px; }
 .ending__narrative { margin-top: 48px; font-size: 26px; }
 .reflection { text-align: center; width: min(1152px, calc(100% - 48px)); margin: 70px auto 0; }
+.reflection__divider { width: 100%; border: 0; border-top: 1px solid #ded5e6; margin: 0 0 56px; }
 .reflection h2 { font-size: clamp(28px, 2.52vw, 38px); line-height: 1.35; font-weight: 500; }
 .reflection .choices { margin-top: 56px; }
 .reflection .choices button { min-width: 440px; }
@@ -401,6 +402,7 @@ h1 { font-size: clamp(42px, 4.24vw, 64px); line-height: 1.35; font-weight: 500; 
   .ending__narrative { margin-top: 44px; font-size: 20px; line-height: 1.6; }
   .ending__narrative br { display: none; }
   .reflection { margin-top: 64px; }
+  .reflection__divider { margin-bottom: 40px; }
   .reflection h2 { font-size: 28px; }
   .reflection .choices { margin-top: 36px; }
   .reflection .choices button { width: 100%; max-width: 360px; }

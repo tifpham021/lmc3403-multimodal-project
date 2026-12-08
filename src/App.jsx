@@ -44,7 +44,7 @@ function ChoiceGroup({ label, options, value, onChange }) {
   return (
     <div className="choices" role="group" aria-label={label}>
       {options.map((option) => (
-        <button type="button" key={option} data-channel={option === 'Talk to someone' || option === 'Reach out to a friend' ? 'maya' : option === 'Open an AI companion' || option === 'Keep chatting' ? 'ai' : undefined} aria-pressed={value === option} onClick={() => onChange(option)}>{option}<span className="choice-button-icon" aria-hidden="true">{value === option ? '✓' : '→'}</span></button>
+        <button type="button" key={option} data-channel={['Talk to someone', 'Reach out to a friend', 'Support human connection'].includes(option) ? 'maya' : ['Open an AI companion', 'Keep chatting', 'Replace human connection'].includes(option) ? 'ai' : undefined} aria-pressed={value === option} onClick={() => onChange(option)}>{option}<span className="choice-button-icon" aria-hidden="true">{value === option ? '✓' : '→'}</span></button>
       ))}
     </div>
   );
@@ -359,6 +359,7 @@ export default function App() {
             <p className="narrative ending__narrative" data-reveal="">Jordan keeps the chat, but makes room for people, too.<br />Tonight, the phone goes away for a walk.</p>
           </div>
           <div id="ending-reflection" className="reflection">
+            <hr className="reflection__divider" />
             <h2 id="final-question" data-reveal="">What role should AI play in our relationships?</h2>
             <ChoiceGroup label="Your reflection on AI and relationships" options={['Support human connection', 'Replace human connection']} value={reflection} onChange={setReflection} />
             <p className="choice-note" aria-live="polite">{reflection ? `Your reflection: “${reflection}.” There is no right or wrong ending.` : 'Reflection only · No right/wrong ending'}</p>

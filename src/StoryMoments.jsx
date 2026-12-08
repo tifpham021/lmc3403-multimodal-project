@@ -6,7 +6,7 @@ import './storyMoments.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CALENDAR_TIMING = { lift: 4, release: 1, between: 1.25, lead: 1, hold: 3 };
+const CALENDAR_TIMING = { peel: 0.45, fall: 1.15, between: 0.8, lead: 0.8, hold: 3 };
 
 function useMomentMotion(root, paused, kind, replay) {
   useLayoutEffect(() => {
@@ -48,21 +48,21 @@ function useMomentMotion(root, paused, kind, replay) {
             .fromTo('.room-jordan', { y: 10 }, { y: 0, duration: 1 }, 0);
         } else if (kind === 'weeks') {
           const pages = root.current.querySelectorAll('.calendar-flip__page');
-          const { lift, release, between, lead, hold } = CALENDAR_TIMING;
-          const turn = lift + release;
+          const { peel, fall, between, lead, hold } = CALENDAR_TIMING;
+          const turn = peel + fall;
           const finish = lead + (pages.length - 1) * (turn + between) + turn;
           timeline.repeat(-1).repeatDelay(hold);
           if (replay) replay.current = () => timeline.restart();
           timeline
-            .set(pages, { visibility: 'visible', opacity: 1, rotationX: 0, y: 0, transformPerspective: 1200, transformOrigin: '50% 0%' }, 0)
+            .set(pages, { visibility: 'visible', opacity: 1, rotationX: 0, rotation: 0, x: 0, y: 0, scale: 1, '--tear-cut': '0px', transformPerspective: 1200, transformOrigin: '15% 0%' }, 0)
             .fromTo('.calendar-flip__progress span', { scaleX: 0 }, { scaleX: 1, duration: finish, ease: 'sine.inOut' }, 0);
           pages.forEach((page, index) => {
             const start = lead + index * (turn + between);
-            // Keep the face visible through a slow lift. A single 150° tween
-            // hid its backface halfway through, making the tear feel rushed.
-            timeline.to(page, { rotationX: 82, y: -2, duration: lift, ease: 'sine.inOut' }, start)
-              .to(page, { rotationX: 150, y: -10, duration: release, ease: 'sine.in' }, start + lift)
-              .to(page, { opacity: 0, duration: release * 0.8, ease: 'sine.inOut' }, start + lift + release * 0.2)
+            // Peel free of the fixed rings, then let the torn sheet fall.
+            // Its face remains readable instead of flipping out of sight.
+            timeline.to(page, { rotationX: -12, rotation: -4, y: 12, x: 2, '--tear-cut': '5px', duration: peel, ease: 'sine.inOut' }, start)
+              .to(page, { rotationX: -3, rotation: -16, x: -90, y: 200, scale: 0.94, duration: fall, ease: 'power1.in' }, start + peel)
+              .to(page, { opacity: 0, duration: fall * 0.4, ease: 'sine.inOut' }, start + peel + fall * 0.6)
               .set(page, { visibility: 'hidden' }, start + turn);
           });
           timeline.fromTo('.calendar-flip__stack', { scale: 1 }, { scale: 1.012, duration: 0.3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, finish + 0.05);

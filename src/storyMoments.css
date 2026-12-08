@@ -74,7 +74,8 @@
 .calendar-flip__stack::after { inset: 10px 6px -10px; background: #eee2f5; z-index: -2; }
 .calendar-flip__face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #d9cbe4; border-radius: 14px; background: #fffdfa; box-shadow: 0 12px 25px #69447f0f; backface-visibility: hidden; transform-origin: 50% 0%; }
 .calendar-flip__final { background: #f8f1fc; }
-.calendar-flip__page { visibility: hidden; }
+.calendar-flip__page { --tear-cut: 0px; visibility: hidden; clip-path: polygon(0 var(--tear-cut), 5% 0, 10% var(--tear-cut), 15% 0, 20% var(--tear-cut), 25% 0, 30% var(--tear-cut), 35% 0, 40% var(--tear-cut), 45% 0, 50% var(--tear-cut), 55% 0, 60% var(--tear-cut), 65% 0, 70% var(--tear-cut), 75% 0, 80% var(--tear-cut), 85% 0, 90% var(--tear-cut), 95% 0, 100% var(--tear-cut), 100% 100%, 0 100%); }
+.calendar-flip__page::before { content: ''; position: absolute; left: 18px; right: 18px; top: 18px; border-top: 1px dashed #d8c7e4; }
 .calendar-flip__face > span { font-size: 11px; text-transform: uppercase; letter-spacing: .15em; color: #9d87ad; }
 .calendar-flip__face > strong { font-size: 96px; line-height: 1.25; font-weight: 400; color: #87689e; margin: 6px 0; }
 .calendar-flip__face > small { font-size: 12px; color: #a08bad; }

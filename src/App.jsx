@@ -5,6 +5,7 @@ import useStoryMotion, { bubbleEntrance } from './useStoryMotion';
 import jordanPortrait from './assets/jordan.png';
 import { ResponseMoment, QuietRoomMoment, PassingWeeks } from './StoryMoments';
 import { researchSources } from './researchSources';
+import { literatureReferences } from './literatureReferences';
 
 function Message({ speaker = 'JORDAN', time, children, tone = 'neutral', className = '', reveal = true }) {
   return (
@@ -33,11 +34,17 @@ function Evidence({ source, tone = 'plain', research = false }) {
   );
 }
 
+function ReferenceList({ references }) {
+  return <ol className="reference-list">{references.map((study) => <li key={study.url}>
+    <p>{study.authors} ({study.year}). {study.title}{study.terminal || '.'} {study.prefix}<em>{study.publication}</em>{study.details} <a href={study.url} target="_blank" rel="noreferrer">{study.url}</a></p>
+  </li>)}</ol>;
+}
+
 function ChoiceGroup({ label, options, value, onChange }) {
   return (
     <div className="choices" role="group" aria-label={label}>
       {options.map((option) => (
-        <button type="button" key={option} data-channel={option === 'Talk to someone' || option === 'Reach out to a friend' ? 'maya' : option === 'Open an AI companion' || option === 'Keep chatting' ? 'ai' : undefined} aria-pressed={value === option} onClick={() => onChange(option)}>{option}</button>
+        <button type="button" key={option} data-channel={option === 'Talk to someone' || option === 'Reach out to a friend' ? 'maya' : option === 'Open an AI companion' || option === 'Keep chatting' ? 'ai' : undefined} aria-pressed={value === option} onClick={() => onChange(option)}>{option}<span className="choice-button-icon" aria-hidden="true">{value === option ? '✓' : '→'}</span></button>
       ))}
     </div>
   );
@@ -231,7 +238,7 @@ export default function App() {
               <p className="character-intro__lead">24 years old.<br />An ordinary evening that feels a little too quiet.</p>
               <p className="character-intro__description">His friends are only a message away. Tonight, though, he isn’t sure how to start.</p>
               <p className="character-intro__fiction">A fictional person. A familiar feeling.</p>
-              <a className="character-intro__next" href="#opening-scene">{openingChoice === OPENING_OPTIONS[0] ? 'Watch Jordan reach out to Maya' : openingChoice ? 'Watch Jordan open the AI chat' : 'Choose how his evening begins'} <span aria-hidden="true">↓</span></a>
+              <a className="character-intro__next" data-channel={openingChoice === OPENING_OPTIONS[0] ? 'maya' : openingChoice ? 'ai' : undefined} href="#opening-scene">{openingChoice === OPENING_OPTIONS[0] ? 'Watch Jordan reach out to Maya' : openingChoice ? 'Watch Jordan open the AI chat' : 'Choose how his evening begins'} <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </section>
@@ -371,16 +378,14 @@ export default function App() {
             <p className="fiction-note">A fictional young adult’s story, not a prediction of everyone’s experience.</p>
             <details className="story-sources" onToggle={() => ScrollTrigger.refresh()}>
               <summary>Research behind the story</summary>
-              <ol>{Object.entries(researchSources).map(([id, study]) => <li key={id}>
-                <p>{study.author} ({study.year}). <a href={study.url} target="_blank" rel="noreferrer">{study.title}</a>. <em>{study.journal}</em>.</p>
-                <p>{study.limitation} {study.note}</p>
-              </li>)}</ol>
+              <h3>Sources from our literature review</h3>
+              <ReferenceList references={literatureReferences} />
             </details>
           </div>
         </section>
       </main>
       <footer className="site-footer">
-        <a href="#opening-question">Back to the beginning <span aria-hidden="true">↑</span></a>
+        <a className="footer-back" href="#opening-question">Back to the beginning <span aria-hidden="true">↑</span></a>
         <button type="button" className="motion-toggle" aria-pressed={motionPaused} onClick={() => setMotionPaused((paused) => !paused)}>{motionPaused ? 'Enable scroll effects' : 'Pause scroll effects'}</button>
         <p className="icon-credit"><a href="https://www.flaticon.com/free-icons/young-man" title="young-man icons" target="_blank" rel="noreferrer">Young-man icons created by Magnific - Flaticon</a></p>
       </footer>

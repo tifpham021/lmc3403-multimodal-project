@@ -6,7 +6,7 @@ import './storyMoments.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CALENDAR_TIMING = { peel: 0.35, fall: 0.65, between: 0.45, lead: 0.5, hold: 2.5 };
+const CALENDAR_TIMING = { peel: 0.18, fall: 0.32, between: 0.1, lead: 0.2, hold: 2.5 };
 
 function useMomentMotion(root, paused, kind, replay) {
   useLayoutEffect(() => {

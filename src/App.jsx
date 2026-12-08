@@ -6,6 +6,7 @@ import jordanPortrait from './assets/jordan.png';
 import { ResponseMoment, QuietRoomMoment, PassingWeeks } from './StoryMoments';
 import { researchSources } from './researchSources';
 import { literatureReferences } from './literatureReferences';
+import ButtonPortrait from './ButtonPortrait';
 
 function Message({ speaker = 'JORDAN', time, children, tone = 'neutral', className = '', reveal = true }) {
   return (
@@ -43,9 +44,10 @@ function ReferenceList({ references }) {
 function ChoiceGroup({ label, options, value, onChange }) {
   return (
     <div className="choices" role="group" aria-label={label}>
-      {options.map((option) => (
-        <button type="button" key={option} data-channel={['Talk to someone', 'Reach out to a friend', 'Support human connection'].includes(option) ? 'maya' : ['Open an AI companion', 'Keep chatting', 'Replace human connection'].includes(option) ? 'ai' : undefined} aria-pressed={value === option} onClick={() => onChange(option)}>{option}<span className="choice-button-icon" aria-hidden="true">{value === option ? '✓' : '→'}</span></button>
-      ))}
+      {options.map((option) => {
+        const channel = ['Talk to someone', 'Reach out to a friend', 'Support human connection'].includes(option) ? 'maya' : 'ai';
+        return <button type="button" key={option} data-channel={channel} aria-pressed={value === option} onClick={() => onChange(option)}>{option}<ButtonPortrait channel={channel} selected={value === option} /></button>;
+      })}
     </div>
   );
 }
@@ -238,7 +240,7 @@ export default function App() {
               <p className="character-intro__lead">24 years old.<br />An ordinary evening that feels a little too quiet.</p>
               <p className="character-intro__description">His friends are only a message away. Tonight, though, he isn’t sure how to start.</p>
               <p className="character-intro__fiction">A fictional person. A familiar feeling.</p>
-              <a className="character-intro__next" data-channel={openingChoice === OPENING_OPTIONS[0] ? 'maya' : openingChoice ? 'ai' : undefined} href="#opening-scene">{openingChoice === OPENING_OPTIONS[0] ? 'Watch Jordan reach out to Maya' : openingChoice ? 'Watch Jordan open the AI chat' : 'Choose how his evening begins'} <span aria-hidden="true">↓</span></a>
+              <a className="character-intro__next" data-channel={openingChoice === OPENING_OPTIONS[0] ? 'maya' : openingChoice ? 'ai' : undefined} href="#opening-scene">{openingChoice === OPENING_OPTIONS[0] ? 'Watch Jordan reach out to Maya' : openingChoice ? 'Watch Jordan open the AI chat' : 'Choose how his evening begins'} {openingChoice ? <ButtonPortrait channel={openingChoice === OPENING_OPTIONS[0] ? 'maya' : 'ai'} /> : <span aria-hidden="true">↓</span>}</a>
             </div>
           </div>
         </section>
@@ -368,11 +370,11 @@ export default function App() {
               <h3 id="alternate-opening-title">{openedChoices.length === 2 ? 'You’ve opened both beginnings.' : initialChoice ? 'What if you’d chosen differently?' : 'Explore a different beginning.'}</h3>
               <p>{openedChoices.length === 2 ? 'The same need for connection. Two different ways to begin. What felt different to you?' : initialChoice ? `You first chose “${initialChoice}.” Step back into that evening and try the other path.` : 'Choose an opening scene to see how Jordan’s evening could start, then return here to reflect.'}</p>
               {initialChoice && openedChoices.length < 2 ? (
-                <button type="button" className={`story-action story-action--${alternateChoice === OPENING_OPTIONS[0] ? 'maya' : 'ai'}`} onClick={() => chooseOpening(alternateChoice, 'opening-scene', true)}>Try the other beginning: {alternateChoice} <span aria-hidden="true">↗</span></button>
+                <button type="button" className={`story-action story-action--${alternateChoice === OPENING_OPTIONS[0] ? 'maya' : 'ai'}`} onClick={() => chooseOpening(alternateChoice, 'opening-scene', true)}>Try the other beginning: {alternateChoice} <ButtonPortrait channel={alternateChoice === OPENING_OPTIONS[0] ? 'maya' : 'ai'} /></button>
               ) : (
                 <div className="alternate-opening__actions">
-                  <button type="button" className="story-action story-action--maya" onClick={() => chooseOpening(OPENING_OPTIONS[0], 'opening-scene', true)}>{initialChoice ? 'Revisit talking to Maya' : OPENING_OPTIONS[0]} <span aria-hidden="true">↗</span></button>
-                  <button type="button" className="story-action story-action--ai" onClick={() => chooseOpening(OPENING_OPTIONS[1], 'opening-scene', true)}>{initialChoice ? 'Revisit the AI companion' : OPENING_OPTIONS[1]} <span aria-hidden="true">↗</span></button>
+                  <button type="button" className="story-action story-action--maya" onClick={() => chooseOpening(OPENING_OPTIONS[0], 'opening-scene', true)}>{initialChoice ? 'Revisit talking to Maya' : OPENING_OPTIONS[0]} <ButtonPortrait channel="maya" /></button>
+                  <button type="button" className="story-action story-action--ai" onClick={() => chooseOpening(OPENING_OPTIONS[1], 'opening-scene', true)}>{initialChoice ? 'Revisit the AI companion' : OPENING_OPTIONS[1]} <ButtonPortrait channel="ai" /></button>
                 </div>
               )}
             </div>
